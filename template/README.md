@@ -27,3 +27,7 @@ Run npm start twice with the same setup and compare checksums.txt from both runs
 ## Share with care
 
 Read CHARACTER.md and fill in the blanks. Share the PNG and source only with permission. Share the MP4 as a preview if permitted. Leave out frames/, node_modules/ and personal details. A teacher can collect your ZIP privately. See https://github.com/Animspec/character-guide/blob/main/CONTRIBUTING.md for the optional public route.
+
+## Optional help with the proposal
+
+Open AI-PROMPT.txt if your school allows an AI assistant. It starts with a blank checklist. You can also [copy a prompt with your checklist choices](https://animspec.github.io/Stem/#ai-prompt). Read it before you paste. Keep private details and artwork out of the chat. Check suggestions against your project and ask your teacher before sharing anything publicly.

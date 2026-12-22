@@ -1542,3 +1542,70 @@ dialog form {
     width: 150px;
   }
 }
+
+.coach {
+  margin: 26px 0 30px;
+  background: #e4f6f1;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 16px;
+  scroll-margin-top: 22px;
+}
+.coach h3 {
+  margin-top: 10px;
+}
+.coach p {
+  max-width: 74ch;
+}
+.coach-actions,
+#include-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+#include-label {
+  cursor: pointer;
+  flex-wrap: nowrap;
+}
+#include-pitch {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--teal);
+  margin: 0;
+  flex: none;
+}
+.coach-actions {
+  gap: 20px;
+}
+.coach .button {
+  background: var(--ink);
+  color: white;
+  box-shadow: none;
+}
+.coach .button:hover:not(:disabled) {
+  background: var(--teal);
+}
+.coach-actions button {
+  font-size: 15px;
+  min-height: 42px;
+}
+.coach textarea {
+  width: 100%;
+  padding: 13px;
+  font:
+    14px/1.55 Inter,
+    sans-serif;
+}
+.coach-message:empty {
+  display: none;
+}
+.coach .coach-message {
+  font-size: 14px;
+  font-weight: 640;
+  color: #075f55;
+}
+.coach .privacy {
+  font-size: 14px;
+  margin: 12px 0 0;
+}

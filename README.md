@@ -15,6 +15,10 @@
 
 The online activities need no account. Uploaded artwork, settings and draft proposals stay in the browser. The optional GitHub links lead to the character guide and its public proposal template. Teach privacy, permission and age rules before anyone posts. A teacher can collect files privately instead. Pip is a practice drawing from the [field guide](https://github.com/Animspec/character-guide/tree/main/kit). The six original bones are preserved. Use your own original drawing for a new character proposal. See public/licenses for component notices.
 
+## Optional contribution prompt
+
+[Preview the AI prompt](https://animspec.github.io/Stem/#ai-prompt) under the handoff checklist. It treats checked boxes as self-reported, leaves the pitch out unless the student includes it, and sends nothing to a chat service. Students can copy it or save a text file. Each project ZIP also includes a blank AI-PROMPT.txt for offline use. A student can complete every activity without an AI account.
+
 ## Using the examples
 
 The timeline counts pictures from 1 to 120. Rendered files use zero-based indices from 000.png to 119.png. At the project rate of 30 fps, the clip lasts four seconds. In the Render experiment, try 24 fps to see why the same pictures can take five seconds.

@@ -5,6 +5,7 @@ let starter: Work;
 import pipFile from "./pip.png";
 import { pose, load, build, type Work } from "./rig";
 import { bundle, notes, save } from "./kit";
+import { contributionPrompt, handoff } from "./contribution";
 import {
   $,
   all,
@@ -439,7 +440,35 @@ function pageView() {
     );
     const field = $<HTMLTextAreaElement>("#pitch");
     field.value = pitch;
-    field.oninput = () => (pitch = field.value);
+    const include = $<HTMLInputElement>("#include-pitch");
+    const preview = $<HTMLTextAreaElement>("#prompt-text");
+    const status = $("#prompt-status");
+    function updatePrompt() {
+      $("#include-label").hidden = !pitch.trim();
+      if (!pitch.trim()) include.checked = false;
+      preview.value = contributionPrompt(checked, include.checked ? pitch : "");
+      status.textContent = "";
+    }
+    field.oninput = () => {
+      pitch = field.value;
+      updatePrompt();
+    };
+    include.onchange = updatePrompt;
+    press("#copy-prompt", async () => {
+      try {
+        await navigator.clipboard.writeText(preview.value);
+        status.textContent = "Prompt copied. Paste it into your AI chat.";
+      } catch {
+        $<HTMLDetailsElement>("#review-prompt").open = true;
+        preview.focus();
+        preview.select();
+        status.textContent =
+          "Prompt selected. Use Copy on your device or save it as text.";
+      }
+    });
+    press("#save-prompt", () =>
+      save("animspec-contribution.txt", preview.value),
+    );
     press("#pitchFile", () =>
       save(
         "proposal.txt",
@@ -447,7 +476,10 @@ function pageView() {
           "\nWhat leads? ...\nWhat stays still? ...\nCredits and sharing permissions ...",
       ),
     );
-    const count = () => ($("#total").textContent = checked.size + " / 4");
+    const count = () => {
+      $("#total").textContent = checked.size + " / " + handoff.length;
+      updatePrompt();
+    };
     for (const item of all("[data-check]") as HTMLInputElement[]) {
       const i = Number(item.dataset.check);
       item.checked = checked.has(i);
@@ -600,9 +632,10 @@ function download() {
   msg("Project ZIP ready. The Render step shows how to make an MP4.");
 }
 function route() {
-  if (location.hash === "#gallery") {
+  if (location.hash === "#gallery" || location.hash === "#ai-prompt") {
+    const anchor = location.hash;
     go("contribute");
-    $("#gallery")?.scrollIntoView();
+    $(anchor)?.scrollIntoView();
     return;
   }
   const next = location.hash.slice(1) as Page;

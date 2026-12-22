@@ -114,3 +114,16 @@ test("Pip poster matches the exported first frame", async () => {
     ),
   );
 });
+
+import { contributionPrompt, handoff } from "../src/contribution.ts";
+test("the reusable AI prompt starts blank and labels self-reported checks", () => {
+  const blank = contributionPrompt();
+  assert.equal(blank.match(/^- \[ \]/gm)?.length, handoff.length);
+  const selected = contributionPrompt(new Set([1, 3]), "A lighthouse nods.");
+  assert.ok(selected.includes("A lighthouse nods."));
+  assert.ok(selected.includes("my own report"));
+  assert.ok(!blank.includes("A lighthouse nods."));
+  for (const [i, item] of handoff.entries())
+    assert.ok(selected.includes("- [" + (i % 2 ? "x" : " ") + "] " + item));
+  assert.equal(contributionPrompt(), blank);
+});

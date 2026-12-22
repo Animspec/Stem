@@ -1,5 +1,6 @@
 import { icon, lessons } from "./ui";
 import { command } from "./kit";
+import { handoff } from "./contribution";
 import type { Work } from "./rig";
 const action = (id: string, title: string) =>
   '<button class="button primary" id="' +
@@ -240,12 +241,7 @@ export function contribute() {
 export function checklist() {
   return (
     '<div class="sheet"><div class="kicker">Handoff <span id="total">0 / 4</span></div><h2>Ready to share?</h2><p>Start with a sentence and a gesture. A full project can come later. For a working study, put these four pieces in one folder.</p>' +
-    [
-      "Original transparent PNG with room to move",
-      "AnimSpec JSON, timing, generator and setup instructions",
-      "A tested MP4 preview with a clean loop",
-      "Credits, tools, permissions and limits in CHARACTER.md",
-    ]
+    handoff
       .map(
         (t, i) =>
           '<label class="check"><input type="checkbox" data-check="' +
@@ -255,6 +251,21 @@ export function checklist() {
           "</label>",
       )
       .join("") +
+    `<section class="coach" id="ai-prompt" aria-labelledby="coach-title">
+      <div class="kicker">${icon("stars")} Optional AI help</div>
+      <h3 id="coach-title">Turn your idea into a proposal</h3>
+      <p>Copy this prompt into an AI tool your school allows. It uses your checklist to help you describe one gesture and spot missing pieces. An idea is enough to start.</p>
+      <label id="include-label" hidden><input type="checkbox" id="include-pitch"> Include my pitch in the prompt</label>
+      <div class="coach-actions">
+        <button type="button" class="button" id="copy-prompt">${icon("copy")}Copy AI prompt</button>
+        <button type="button" id="save-prompt">${icon("download")}Save as text</button>
+      </div>
+      <p class="coach-message" role="status" id="prompt-status"></p>
+      <details id="review-prompt"><summary>Preview prompt</summary>
+        <textarea readonly rows="10" id="prompt-text" aria-label="Contribution prompt"></textarea>
+      </details>
+      <p class="privacy">Nothing is sent automatically. Remove personal details before pasting. Only share files you have permission to use.</p>
+    </section>` +
     '<h3>Choose your audience</h3><p>Classroom sharing is enough. Give the files privately to your teacher. If you’re under 13, use this route. Your teacher can help with any public sharing.</p><p>If you’re 13 or older, meet your local age rules and have permission, you can propose an original character on GitHub. Issues are public. Only share what you own or have permission to share. Say “preview only” if the source must stay private. Never include personal details.</p><p>For a full study, link a pull request to your proposal. Include a folder such as <code>characters/sprout/</code>. Leave out node_modules and loose frames. Maintainers review contributions before adding them to the gallery.</p><div class="links"><a target="_blank" rel="noopener" href="https://github.com/Animspec/character-guide/blob/main/CONTRIBUTING.md">Read the checklist ' +
     icon("link") +
     '</a><a target="_blank" rel="noopener" href="https://github.com/Animspec/character-guide/issues/new?template=character.md">Open proposal template ' +

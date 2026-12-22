@@ -1,5 +1,6 @@
 import { zipSync, strToU8 } from "fflate";
 import { build, type Work } from "./rig";
+import { contributionPrompt } from "./contribution";
 import pkg from "../template/package.json?raw";
 import lock from "../template/package-lock.json?raw";
 import render from "../template/render.mjs?raw";
@@ -68,6 +69,7 @@ export function bundle(w: Work, description: string) {
       "package-lock.json": strToU8(lock),
       "README.md": strToU8(readme),
       "CHARACTER.md": strToU8(md),
+      "AI-PROMPT.txt": strToU8(contributionPrompt()),
     },
     { level: 5 },
   );
