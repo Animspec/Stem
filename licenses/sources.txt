@@ -1,0 +1,5 @@
+AnimSpec STEM Lab, Mission 01
+Pip’s illustration and original six-bone exercise come from the AnimSpec character field guide.
+https://github.com/Animspec/character-guide/tree/main/kit
+Motion and lesson controls adapted for this pilot. Pip is practice art. No additional artwork license is granted here.
+This site runs the AnimSpec interpreter and @animspec/puppet 0.1.0 in a browser canvas host. See LICENSE, NOTICE and puppet.txt. It includes Space Grotesk, Inter, Caveat, Lucide and fflate. See the accompanying notices.
