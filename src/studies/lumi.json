@@ -1,0 +1,53 @@
+{
+  "background": "white",
+  "plugins": {
+    "puppet": {
+      "version": "0.1.0"
+    }
+  },
+  "assets": {
+    "lumi": {
+      "width": 960,
+      "height": 1120,
+      "sha256": "ceaa885f05e22b7861609ee479c5c98cd671a0baa694fdf961057be923b8b15e"
+    }
+  },
+  "layers": [
+    {
+      "type": "ext:puppet/mesh",
+      "asset": "lumi",
+      "colour": "asset",
+      "drive": "none",
+      "cols": 24,
+      "rows": 33,
+      "x": 0.5,
+      "y": 0.5,
+      "size": 1,
+      "bones": "bell 0.49 0.465 0.49 0.12 0.32 -;skirt 0.49 0.48 0.49 0.88 0.22 -",
+      "bind": {
+        "s0": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 2,
+          "out": [
+            -0.055,
+            0.065
+          ]
+        },
+        "y": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 4,
+          "out": [
+            0.48,
+            0.52
+          ]
+        }
+      },
+      "swayFrom": 0.47,
+      "sway": 0.5,
+      "sway2": 0.75,
+      "swayAmount": 0.066
+    }
+  ]
+}

@@ -173,7 +173,7 @@ export function renderPage() {
   return (
     '<div class="kicker">' +
     icon("film") +
-    'The frame lab</div><h2>120 pictures, 4 seconds</h2><p>A frame is one still picture. Tap a picture to pause there. At 30 frames per second (fps), you see 30 of them every second.</p><div id="frames" aria-label="Sample frames"></div><div class="math"><div id="equation">120 ÷ 30 = 4 seconds</div><label for="fps">Playback rate</label><select id="fps"><option>15</option><option selected>30</option><option>60</option></select> fps</div><p id="prediction">Try 15 fps. Will the same 120 pictures take more or less time?</p><p class="small">This experiment changes preview speed. Your project renders at 30 fps.</p>' +
+    'The frame lab</div><h2>120 pictures, 4 seconds</h2><p>A frame is one still picture. Tap a picture to pause there. At 30 frames per second (fps), you see 30 of them every second.</p><div id="frames" aria-label="Sample frames"></div><div class="math"><div id="equation">120 ÷ 30 = 4 seconds</div><label for="fps">Playback rate</label><select id="fps"><option>15</option><option>24</option><option selected>30</option><option>60</option></select> fps</div><p id="prediction">Try 15 fps. Will the same 120 pictures take more or less time?</p><p class="small">This experiment changes preview speed. Your project renders at 30 fps.</p>' +
     action("commands", "Show me the commands")
   );
 }
@@ -195,7 +195,7 @@ export function commands() {
   return (
     '<div class="sheet"><div class="kicker">' +
     icon("terminal") +
-    'Command line</div><h2>Make your own MP4</h2><p>I’m Pip. Give another animator my drawing, the same instructions and the same setup, and they can rebuild my wave one picture at a time.</p><p>Download your project ZIP and extract it. Use a computer with <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js 22 or newer</a> and <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener">FFmpeg</a> with libx264. Ask your teacher before installing software on a school computer.</p><div class="pipeline"><b>wave.json + art.png</b> → <b>120 PNGs</b> → <b>FFmpeg</b> → <b>wave.mp4</b></div><p>Open the folder that contains <code>package.json</code>. On Windows, right-click an empty space and choose Open in Terminal. On Mac, type <code>cd</code> followed by a space, drag the folder into Terminal, then press Return. Run each line in order.</p>' +
+    'Command line</div><h2>Make your own MP4</h2><p>I’m Pip. Give another animator my drawing, the same instructions and the same setup, and they can rebuild my wave one picture at a time.</p><p>Download your project ZIP and extract it. Use a computer with <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js 22 or newer</a> and <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener">FFmpeg</a> with libx264. Ask your teacher before installing software on a school computer.</p><ol class="pipeline" aria-label="Rendering steps"><li>wave.json + art.png</li><li>120 PNGs</li><li>FFmpeg</li><li>wave.mp4</li></ol><p>Open the folder that contains <code>package.json</code>. On Windows, right-click an empty space and choose Open in Terminal. On Mac, type <code>cd</code> followed by a space, drag the folder into Terminal, then press Return. Run each line in order.</p>' +
     step(
       "1",
       "Install the tools",
@@ -205,7 +205,7 @@ export function commands() {
     step(
       "2",
       "Draw each frame",
-      "AnimSpec reads the bones and angles in wave.json. The timing file tells the script when each part turns. The puppet plugin bends your picture. Look inside frames for 000.png through 119.png.",
+      "AnimSpec reads the bones and angles in wave.json. The timing file tells the script when each part turns. The puppet plugin bends your picture. Files start counting at zero. Frame 1 on screen is 000.png, and frame 120 is 119.png.",
       "npm start",
     ) +
     step(
@@ -214,12 +214,14 @@ export function commands() {
       "FFmpeg reads the pictures in number order. %03d stands for a three-digit number. Open wave.mp4 when it finishes. Use a new movie name for your next experiment.",
       command,
     ) +
-    '<div class="example"><video controls loop muted playsinline preload="metadata" src="pip-wave.mp4" aria-label="Four-second loop of Pip tilting their head and waving a yellow glove"></video><div><div class="kicker">Finished example</div><h3>Pip’s first wave</h3><p>This is the starter movie. Watch the glove and count four waves. Your own settings change the movie you make on your computer.</p><a href="pip-wave.mp4" download="starter.mp4">Download sample MP4 ' +
+    '<div class="example"><div class="movie"><video id="movie" controls loop muted playsinline preload="metadata" poster="pip-first.png" src="pip-wave.mp4" aria-label="Four-second loop of Pip tilting their head and waving a yellow glove"></video><canvas hidden id="replay" width="360" height="420" aria-label="Pip waving, drawn by AnimSpec"></canvas></div><div><div class="kicker">Finished example</div><h3>Pip’s first wave</h3><p>This is the starter movie. Watch the glove and count four waves. Your own settings change the movie you make on your computer.</p><p id="movieStatus" role="status"></p><div class="movieLinks"><button class="button" id="alternate">' +
+    icon("play") +
+    'Play without video</button><a href="pip-wave.mp4" download="starter.mp4">Download sample MP4 ' +
     icon("download") +
-    "</a></div></div>" +
+    "</a></div></div></div>" +
     '<div class="try"><b>' +
     icon("scan") +
-    'Prove you can repeat it</b><p>Keep a copy of checksums.txt, run <code>npm start</code> again and compare the files. Each line is a fingerprint of one picture. Matching lines mean matching PNG bytes. The script also checks frame 0 twice and compares it with frame 120. We skip 120 in the movie because it starts the next loop.</p><p>Same art, instructions, seed and software setup give the same frames. Different encoders or versions can change the MP4 bytes.</p></div><details><summary>Something went wrong?</summary><p>Command missing? Check the install and reopen your terminal. Missing package.json? Open the extracted folder, not the ZIP. Artwork mismatch? Use the PNG that came with this spec. On a locked device, give your teacher the ZIP.</p></details><div class="navigation"><button class="button" id="download2">' +
+    'Prove you can repeat it</b><p>Keep a copy of checksums.txt, run <code>npm start</code> again and compare the files. Each line is a fingerprint of one picture. Matching lines mean matching PNG bytes. The script draws the first picture twice and compares it with the start of the next loop. That extra test picture stays out of the movie so the wave never pauses.</p><p>Same art, instructions, seed and software setup give the same frames. Different encoders or versions can change the MP4 bytes.</p></div><details><summary>Something went wrong?</summary><p>Command missing? Check the install and reopen your terminal. Missing package.json? Open the extracted folder, not the ZIP. Artwork mismatch? Use the PNG that came with this spec. On a locked device, give your teacher the ZIP.</p></details><div class="navigation"><button class="button" id="download2">' +
     icon("zip") +
     "Get project ZIP</button>" +
     action("next", "Contribute") +
@@ -232,7 +234,7 @@ export function contribute() {
     icon("stars") +
     'One character · one move</div><h2>Pitch a gesture</h2><p>What happened? What moves first? What stays still? Invent your own character or practice with Pip.</p><label for="pitch">Your idea</label><textarea maxlength="500" rows="3" id="pitch" placeholder="A tiny lighthouse spots a boat. Its lamp dips twice while its base stays planted."></textarea><p class="small">Use a made-up character name. Keep your real name, school and contact details private.</p><button class="button primary" id="pitchFile">' +
     icon("notes") +
-    "Save proposal</button><p>Your idea also goes in CHARACTER.md when you download the project.</p>"
+    'Save proposal</button><p>Your idea also goes in CHARACTER.md when you download the project.</p><button id="seeGallery">See the character gallery ↓</button>'
   );
 }
 export function checklist() {

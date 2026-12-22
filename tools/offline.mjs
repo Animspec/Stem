@@ -25,4 +25,13 @@ html = html.replace(
 );
 const clip = readFileSync("docs/pip-wave.mp4").toString("base64");
 html = html.replaceAll("pip-wave.mp4", () => "data:video/mp4;base64," + clip);
+for (const file of [
+  "pip-first.png",
+  "studies/ember.png",
+  "studies/clover.png",
+  "studies/lumi.png",
+]) {
+  const png = readFileSync("docs/" + file).toString("base64");
+  html = html.replaceAll(file, () => "data:image/png;base64," + png);
+}
 writeFileSync("Pip-STEM-Lab.html", html);

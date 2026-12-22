@@ -124,7 +124,7 @@ export const lessons = [
   {
     name: "Timing",
     title: "Set the pace",
-    body: "One wave is a full trip back and forth. The time for that trip is its period. I have 120 frames, or pictures, to perform the whole loop.",
+    body: "One wave is a full trip back and forth. The time for that trip is its period. The project you’ll render plays 120 pictures at 30 frames per second (fps), so it lasts 4 seconds. At 24 fps those same pictures would last 5 seconds.",
     task: "Switch from 30 to 60 frames per wave. Predict how many waves fit in four seconds, then count them.",
     answer:
       "120 ÷ 60 = 2 waves. A longer period means a slower wave. The movie still lasts four seconds.",

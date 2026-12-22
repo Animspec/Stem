@@ -697,7 +697,7 @@ dialog p {
 .sheet .try p {
   font-size: 15px;
 }
-.sheet a,
+.sheet a:not(.button),
 .help a {
   color: #056959;
   text-decoration: underline;
@@ -708,11 +708,22 @@ dialog p {
   margin-top: 20px;
 }
 .pipeline {
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
   margin: 22px 0;
 }
-.pipeline b {
+.pipeline li + li:before {
+  content: "→";
+  position: absolute;
+  right: calc(100% + 7px);
+  width: 16px;
+  text-align: center;
+  color: var(--teal);
+}
+.pipeline li {
+  position: relative;
+  text-align: center;
   font: 650 16px Space;
   background: var(--mint);
   padding: 8px 14px;
@@ -1290,8 +1301,14 @@ dialog form {
   border-radius: 14px;
   margin: 26px 0;
 }
-.example video {
-  width: min(210px, 36%);
+.movie {
+  width: min(250px, 36%);
+  flex: none;
+}
+.movie video,
+.movie canvas {
+  width: 100%;
+  display: block;
   aspect-ratio: 6/7;
   border: 1.5px solid var(--ink);
   border-radius: 11px;
@@ -1313,8 +1330,215 @@ dialog form {
     gap: 15px;
     padding: 15px;
   }
-  .example video {
-    width: min(100%, 255px);
+  .movie {
+    width: min(100%, 270px);
     align-self: center;
+  }
+}
+
+#promise {
+  margin-top: 10px;
+  line-height: 1.45;
+  max-width: 100%;
+  font-size: clamp(15px, 1.35vw, 18px);
+}
+#clock {
+  min-width: 105px;
+  text-align: right;
+}
+#movieStatus:empty {
+  display: none;
+}
+#movieStatus {
+  color: var(--teal);
+  font-size: 14px;
+}
+.movieLinks,
+.gallery-links,
+.student {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.movieLinks {
+  margin: 18px 0 6px;
+}
+.movieLinks button {
+  font-size: 14px;
+  min-height: 40px;
+  padding-inline: 14px;
+}
+#replay {
+  cursor: pointer;
+}
+#seeGallery {
+  margin-top: 18px;
+  color: var(--teal);
+  align-self: start;
+  font-size: 15px;
+}
+.studies {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0 18px;
+}
+.study {
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.study button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  background: #fff0db;
+  border-bottom: 1px solid var(--ink);
+  padding: 8px;
+}
+.study button:focus-visible {
+  outline-offset: -5px;
+}
+.study:nth-child(2) button {
+  background: #e3f8ee;
+}
+.study:nth-child(3) button {
+  background: #eeeafe;
+}
+.study :is(img, canvas) {
+  width: min(100%, 190px);
+  height: auto;
+  aspect-ratio: 6/7;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.study button span {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  height: 40px;
+  width: 40px;
+  background: var(--ink);
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.study button:hover span {
+  background: var(--teal);
+}
+.study button svg {
+  width: 16px;
+  fill: currentColor;
+}
+.study div {
+  padding: 17px 20px;
+}
+.study h3 {
+  margin: 0 0 5px;
+}
+.study strong {
+  font-size: 14px;
+  color: var(--teal);
+}
+.study p {
+  font-size: 15px;
+  margin: 6px 0 0;
+}
+.gallery-links a {
+  font-size: 14px;
+}
+.student {
+  padding: 23px 0 5px;
+  border-top: 1px solid var(--line);
+  margin-top: 25px;
+  justify-content: space-between;
+}
+.student h3 {
+  margin: 9px 0 0;
+  line-height: 1.25;
+}
+@media (max-width: 865px) {
+  .pipeline {
+    flex-direction: column;
+    gap: 23px;
+    align-items: stretch;
+  }
+  .pipeline li + li:before {
+    content: "↓";
+    left: calc(50% - 8px);
+    top: -23px;
+  }
+  .studies {
+    gap: 14px;
+    grid-template-columns: 100%;
+  }
+  .study {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+  }
+  .study button {
+    border-bottom: none;
+    border-right: 1px solid var(--ink);
+  }
+  .study button span {
+    width: 34px;
+    height: 34px;
+    right: 6px;
+    bottom: 6px;
+  }
+  #promise {
+    max-width: 95%;
+  }
+}
+@media (max-width: 620px) {
+  #clock {
+    min-width: 90px;
+  }
+  #promise {
+    font-size: 14px;
+    max-width: 100%;
+  }
+  .pagehead:has(#promise:not([hidden])) #save {
+    position: absolute;
+    top: 40px;
+    right: 0;
+  }
+  .pagehead:has(#promise:not([hidden])) h1 {
+    max-width: calc(100% - 60px);
+  }
+  .study div {
+    padding: 14px;
+  }
+  .study p {
+    font-size: 14px;
+  }
+  .movieLinks {
+    gap: 12px;
+  }
+  .student .button {
+    width: 100%;
+  }
+}
+@media (max-width: 490px) {
+  .study {
+    display: flex;
+  }
+  .study button {
+    border-right: none;
+    border-bottom: 1px solid var(--ink);
+  }
+  .study button span {
+    right: 12px;
+    bottom: 12px;
+    width: 40px;
+    height: 40px;
+  }
+  .study :is(img, canvas) {
+    width: 150px;
   }
 }

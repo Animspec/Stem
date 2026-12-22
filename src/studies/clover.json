@@ -1,0 +1,58 @@
+{
+  "background": "white",
+  "plugins": {
+    "puppet": {
+      "version": "0.1.0"
+    }
+  },
+  "assets": {
+    "clover": {
+      "width": 960,
+      "height": 1120,
+      "sha256": "2e651cfc1304b7661537ead1b83bcb5648679ae37a121a4914a0a9831f450ac8"
+    }
+  },
+  "layers": [
+    {
+      "type": "ext:puppet/mesh",
+      "asset": "clover",
+      "colour": "asset",
+      "drive": "none",
+      "cols": 24,
+      "rows": 33,
+      "x": 0.5,
+      "y": 0.5,
+      "size": 1,
+      "bones": "pot 0.5 0.90 0.5 0.68 0.11 -;stem 0.5 0.67 0.48 0.41 0.12 pot;flower 0.48 0.41 0.48 0.16 0.18 stem;leaf 0.52 0.56 0.77 0.43 0.052 stem",
+      "bind": {
+        "r1": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 4,
+          "out": [
+            -7,
+            7
+          ]
+        },
+        "r2": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 4,
+          "out": [
+            -5,
+            5
+          ]
+        },
+        "r3": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 2,
+          "out": [
+            -4,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

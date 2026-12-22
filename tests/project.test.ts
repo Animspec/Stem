@@ -45,3 +45,72 @@ test("every available period and lag closes on frame 120", () => {
       );
     }
 });
+
+import { createCanvas, loadImage } from "@napi-rs/canvas";
+import { drawSpec } from "animspec";
+import { studies, studyFrame } from "../src/studies.ts";
+test("gallery assets match their instructions, move, and loop", async () => {
+  for (const s of studies) {
+    const bytes = readFileSync("public/" + s.image);
+    const image = await loadImage(bytes);
+    const asset = s.spec.assets![s.id];
+    assert.equal(
+      createHash("sha256").update(bytes).digest("hex"),
+      asset.sha256,
+    );
+    const { spec, valid, dropped, errors } = validateAnimSpec(s.spec);
+    assert.ok(valid && spec, s.name);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(dropped, []);
+    const canvas = createCanvas(288, 336);
+    const render = (n: number) => {
+      drawSpec(canvas.getContext("2d"), canvas, studyFrame(n), spec, {
+        seed: 27,
+        creative: true,
+        reducedFlicker: true,
+        assets: { [s.id]: image },
+        onLayerError: (_, e) => {
+          throw e;
+        },
+      });
+      return canvas.toBuffer("image/png");
+    };
+    const start = render(0);
+    assert.ok(!start.equals(render(15)), s.name + " should move");
+    assert.ok(start.equals(render(120)), s.name + " should loop");
+  }
+});
+test("Pip poster matches the exported first frame", async () => {
+  const bytes = readFileSync("src/pip.png");
+  const image = await loadImage(bytes);
+  const { spec } = build({
+    image,
+    bytes,
+    digest: initial.assets.pip.sha256,
+    sample: true,
+    active: 4,
+    bones: parseBones(initial.layers[0].bones),
+    angle: 14,
+    period: 30,
+    lag: 3,
+  });
+  const canvas = createCanvas(600, 700);
+  const ctx = canvas.getContext("2d");
+  drawSpec(ctx, canvas, frameAt(0, { period: 30, lag: 3 }), spec, {
+    creative: true,
+    seed: 27,
+    reducedFlicker: true,
+    assets: { art: image },
+    onLayerError: (_, e) => {
+      throw e;
+    },
+  });
+  const poster = await loadImage(readFileSync("public/pip-first.png"));
+  const expected = createCanvas(600, 700).getContext("2d");
+  expected.drawImage(poster, 0, 0);
+  assert.ok(
+    Buffer.from(ctx.getImageData(0, 0, 600, 700).data).equals(
+      Buffer.from(expected.getImageData(0, 0, 600, 700).data),
+    ),
+  );
+});

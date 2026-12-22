@@ -1,4 +1,7 @@
 import "./style.css";
+import { gallery, setupGallery, samplePlayer } from "./examples";
+let cleanupExamples: (() => void) | undefined;
+let starter: Work;
 import pipFile from "./pip.png";
 import { pose, load, build, type Work } from "./rig";
 import { bundle, notes, save } from "./kit";
@@ -172,16 +175,16 @@ function draw() {
     label.style.top = (a[1] / H) * 100 + "%";
   }
   graph();
-  time.value = String(index);
+  time.value = String(index + 1);
+  time.setAttribute("aria-valuetext", index + 1 + " of 120");
   fill(time);
   if (page === "render")
     for (const b of all("#frames button"))
       b.classList.toggle(
         "selected",
-        !playing && b.textContent === "Frame " + index,
+        !playing && Number(b.dataset.index) === index,
       );
-  $("#clock").textContent =
-    "Frame " + String(index).padStart(3, "0") + " / 119";
+  $("#clock").textContent = "Frame " + (index + 1) + " of 120";
   dirty = false;
 }
 function tick(now: number) {
@@ -226,7 +229,7 @@ function recheck() {
 }
 function extra() {
   if (page === "render") return commands();
-  if (page === "contribute") return checklist();
+  if (page === "contribute") return gallery() + checklist();
   return (
     '<div class="under"><details id="inside" ' +
     (showCode ? "open" : "") +
@@ -267,6 +270,7 @@ function go(next: Page) {
     first = null;
   }
   if (next === "learn") {
+    rate = 30;
     w = pip;
   } else if (next !== page) {
     index = 0;
@@ -278,6 +282,9 @@ function go(next: Page) {
   window.scrollTo(0, 0);
 }
 function pageView() {
+  cleanupExamples?.();
+  cleanupExamples = undefined;
+  $("#promise").hidden = page !== "learn";
   $("#status").hidden = true;
   const p = steps.indexOf(page);
   $("#topic").textContent = topics[p];
@@ -298,6 +305,8 @@ function pageView() {
           : contribute();
   $("#panel").className = "panel " + page;
   $("#extra").innerHTML = extra();
+  if (page === "render") cleanupExamples = samplePlayer(starter);
+  if (page === "contribute") cleanupExamples = setupGallery();
   if ($("#inside"))
     $("#inside").ontoggle = () =>
       (showCode = $<HTMLDetailsElement>("#inside").open);
@@ -378,7 +387,8 @@ function pageView() {
       thumb.height = 175;
       thumb.width = Math.round((175 * w.image.width) / w.image.height);
       pose(w, frame).draw(thumb);
-      btn.append(thumb, document.createTextNode("Frame " + frame));
+      btn.dataset.index = String(frame);
+      btn.append(thumb, document.createTextNode("Frame " + (frame + 1)));
       btn.onclick = () => {
         index = frame;
         playing = false;
@@ -399,9 +409,11 @@ function pageView() {
       $("#prediction").textContent =
         rate === 30
           ? "The original wave lasts four seconds."
-          : rate === 15
-            ? "Half the playback rate doubles the time."
-            : "Twice the playback rate halves the time.";
+          : rate === 24
+            ? "At 24 fps the loop lasts five seconds. Your exported movie still uses 30 fps."
+            : rate === 15
+              ? "Half the playback rate doubles the time."
+              : "Twice the playback rate halves the time.";
     };
     for (const btn of all(".copy"))
       btn.onclick = async () => {
@@ -420,6 +432,11 @@ function pageView() {
       };
   }
   if (page === "contribute") {
+    press("#seeGallery", () =>
+      $("#gallery").scrollIntoView({
+        behavior: reduce.matches ? "instant" : "smooth",
+      }),
+    );
     const field = $<HTMLTextAreaElement>("#pitch");
     field.value = pitch;
     field.oninput = () => (pitch = field.value);
@@ -583,6 +600,11 @@ function download() {
   msg("Project ZIP ready. The Render step shows how to make an MP4.");
 }
 function route() {
+  if (location.hash === "#gallery") {
+    go("contribute");
+    $("#gallery")?.scrollIntoView();
+    return;
+  }
   const next = location.hash.slice(1) as Page;
   go(steps.includes(next) ? next : "learn");
 }
@@ -592,6 +614,7 @@ async function start() {
     .join("");
   const bytes = new Uint8Array(await (await fetch(pipFile)).arrayBuffer());
   pip = w = await load(bytes, true);
+  starter = { ...pip, bones: pip.bones.map((b) => ({ ...b })) };
   $("#handLabel").remove();
   $("#drawing").append(hand);
   press("#play", () => {
@@ -613,7 +636,7 @@ async function start() {
     msg("Open the secure link or the downloaded HTML file to use the lab.");
   time.oninput = () => {
     playing = false;
-    index = +time.value;
+    index = +time.value - 1;
     playback();
   };
   window.onhashchange = route;
