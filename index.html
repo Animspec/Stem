@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f3" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff7043' rx='9'/%3E%3Cpath d='M11 8v16l13-8Z' fill='%23142f39'/%3E%3C/svg%3E"
+    />
+    <title>Make Pip wave · AnimSpec STEM Lab</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a id="brand" href="#learn"
+          ><svg
+            viewBox="0 0 40 40"
+            fill="#ff673c"
+            width="34"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 31 16 6a4.7 4.7 0 0 1 8 0L38 31a3 3 0 0 1-2.6 4.5h-5.7L20 17 10.3 35.5H4.6A3 3 0 0 1 2 31Z"
+            />
+            <path
+              fill="#152f38"
+              d="M16.8 26.5q0-1.8 1.6-.9l6.2 3.7q1.6.9 0 1.8l-6.2 3.7q-1.6.9-1.6-.9z"
+            /></svg
+          >AnimSpec <span>STEM Lab</span></a
+        >
+        <nav id="steps" aria-label="Mission steps"></nav>
+        <button id="teachers"><i data-i="teacher"></i>Teacher notes</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="pagehead">
+        <div>
+          <div class="kicker">
+            <i data-i="flag"></i>Mission 01 <b></b><span id="topic"></span>
+          </div>
+          <h1></h1>
+        </div>
+        <button
+          class="button"
+          id="save"
+          title="Download project"
+          aria-label="Download project"
+        >
+          <i data-i="download"></i>Download project
+        </button>
+      </div>
+      <section class="workspace" aria-label="Animation lab">
+        <section class="studio">
+          <div id="scene">
+            <div class="indicators">
+              <span id="indicator"></span
+              ><button id="bones" aria-pressed="false">
+                <i data-i="bone"></i><span>Show bones</span>
+              </button>
+            </div>
+            <div id="shadow"></div>
+            <div id="drawing">
+              <canvas
+                id="art"
+                aria-label="Pip’s animated wave"
+                width="420"
+                height="490"
+              ></canvas
+              ><canvas
+                id="ink"
+                aria-label="Bone sketchbook"
+                width="840"
+                height="980"
+              ></canvas>
+            </div>
+            <div id="handLabel">
+              <span>Wrist</span
+              ><svg
+                viewBox="0 0 68 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M63 33Q35 41 5 5M8 22L5 5L23 6" />
+              </svg>
+            </div>
+            <svg
+              id="stars"
+              viewBox="0 0 70 72"
+              fill="none"
+              stroke="#18333d"
+              stroke-width="2.7"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                fill="#ffcb4f"
+                d="M26 5Q27 27 47 31Q27 33 25 55Q22 34 4 31Q23 26 26 5Z"
+              />
+              <path
+                d="M56 44Q56 54 66 56Q56 57 55 68Q54 58 44 56Q54 54 56 44Z"
+                fill="white"
+              />
+            </svg>
+            <div id="instruction" hidden></div>
+          </div>
+          <div class="playback">
+            <button id="play"></button
+            ><button
+              id="restart"
+              aria-label="Restart loop"
+              title="Restart loop"
+            >
+              <i data-i="reset"></i></button
+            ><input
+              id="time"
+              aria-label="Frame"
+              type="range"
+              min="0"
+              max="119"
+              value="0"
+            /><output id="clock"></output>
+          </div>
+        </section>
+        <section id="panel" class="panel" aria-label="Activity"></section>
+      </section>
+      <section id="extra"></section>
+      <div role="status" id="status" hidden></div>
+      <footer>
+        <span>AnimSpec STEM Lab</span
+        ><a
+          href="https://animspec.github.io/character-guide/"
+          target="_blank"
+          rel="noopener"
+          >Character guide <i data-i="link"></i></a
+        ><a
+          href="https://github.com/Animspec/animspec"
+          target="_blank"
+          rel="noopener"
+          >AnimSpec on GitHub <i data-i="link"></i
+        ></a>
+      </footer>
+    </main>
+    <dialog aria-labelledby="dialogTitle">
+      <form method="dialog">
+        <button aria-label="Close teacher notes"><i data-i="close"></i></button>
+      </form>
+      <div class="kicker">Teacher notes · Grades 6–12</div>
+      <h2 id="dialogTitle">A wave you can measure</h2>
+      <p>
+        <strong>Goal</strong> · Students will connect an angle, a distance and a
+        time delay to a visible change in a moving picture. Ask each student to
+        predict, change one setting and explain the result.
+      </p>
+      <h3>One 45-minute class</h3>
+      <p>
+        <b>5 minutes</b> · Try a tiny wave and a big wave. Point to the part
+        that stays in place relative to the forearm.
+      </p>
+      <p>
+        <b>10 minutes</b> · Complete the four experiments. Collect the lab notes
+        with one prediction and observation.
+      </p>
+      <p>
+        <b>15 minutes</b> · Add a hinge to an original transparent drawing. A
+        waving leaf or tail works well. Students can also finish with Pip.
+      </p>
+      <p>
+        <b>10 minutes</b> · Render on a prepared computer in pairs. Compare the
+        same numbered frame. If installs are blocked, use the timeline and
+        collect the ZIP for a teacher render.
+      </p>
+      <p>
+        <b>5 minutes</b> · Exchange pitches privately. Ask which movement tells
+        the story and what remains still.
+      </p>
+      <h3>Before class</h3>
+      <p>
+        Test Node.js 22+, npm and FFmpeg with libx264 on a permitted computer.
+        Run the downloaded kit once to check package access. No sign-in or
+        public posting is needed. Work stays in the tab until downloaded.
+      </p>
+      <h3>Two ways to stretch</h3>
+      <p>
+        <b>Middle school</b> · If we keep all 120 frames and play 15 each
+        second, how long is the movie? Eight seconds.
+      </p>
+      <p>
+        <b>High school</b> · A six-frame delay in a 30-frame cycle is 6 ÷ 30 ×
+        360° = 72° of phase. Compare the two curves in the lag lesson. Does a
+        60-frame period double or halve that phase?
+      </p>
+    </dialog>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

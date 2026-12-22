@@ -1,0 +1,58 @@
+{
+  "background": "white",
+  "plugins": {
+    "puppet": {
+      "version": "0.1.0"
+    }
+  },
+  "assets": {
+    "pip": {
+      "width": 960,
+      "height": 1120,
+      "sha256": "40cebeae09419d06aa3e2a83063287ee839d96477014f00e32e7b5daa64c248a"
+    }
+  },
+  "layers": [
+    {
+      "type": "ext:puppet/mesh",
+      "asset": "pip",
+      "size": 1,
+      "x": 0.5,
+      "y": 0.5,
+      "cols": 24,
+      "rows": 33,
+      "drive": "none",
+      "colour": "asset",
+      "bones": "spine 0.47 0.70 0.47 0.44 0.13 -;head 0.41 0.43 0.40 0.16 0.15 spine;arm 0.65 0.50 0.75 0.56 0.045 spine;fore 0.75 0.56 0.82 0.42 0.05 arm;hand 0.82 0.42 0.83 0.27 0.074 fore;base 0.47 0.73 0.47 0.90 0.18 -",
+      "bind": {
+        "r1": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 4,
+          "out": [
+            -4,
+            4
+          ]
+        },
+        "r3": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 1,
+          "out": [
+            -6,
+            6
+          ]
+        },
+        "r4": {
+          "from": "osc",
+          "wave": "sine",
+          "period": 1,
+          "out": [
+            -10,
+            10
+          ]
+        }
+      }
+    }
+  ]
+}

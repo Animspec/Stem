@@ -1,0 +1,8 @@
+# AnimSpec STEM Lab · Make Pip wave
+A classroom pilot for grades 6–12. All exercises work without accounts.
+- [Learn](https://animspec.github.io/Stem/#learn) — change the hinge angle, radius, cycle length and wrist lag on a live puppet, then save lab notes.
+- [Make](https://animspec.github.io/Stem/#make) — use Pip or a local transparent PNG. Tap a hinge and a tip to create a bone. Export a project ZIP.
+- [Render](https://animspec.github.io/Stem/#render) — extract the ZIP, run npm ci and npm start with Node 22+, then encode 120 PNGs at 30 fps with FFmpeg. Compare matching frames on the same software setup.
+- [Contribute](https://animspec.github.io/Stem/#contribute) — share a gesture privately with a teacher or, if eligible and permitted, pitch a character through the field guide. No automatic uploads.
+- [Character guide](https://animspec.github.io/character-guide/)
+- [Source and teacher setup](https://github.com/Animspec/Stem)

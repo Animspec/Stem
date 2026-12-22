@@ -1,0 +1,1 @@
+{"name":"pip-character-exercise","private":true,"type":"module","scripts":{"start":"node render.mjs"},"engines":{"node":">=22"},"dependencies":{"animspec":"1.1.1","@animspec/puppet":"0.1.0","@napi-rs/canvas":"1.0.11"}}

@@ -1,0 +1,25 @@
+{
+ "name": "animspec-stem",
+ "type": "module",
+ "private": true,
+ "version": "0.1.0",
+ "scripts": {
+  "dev": "vite",
+  "build": "tsc --noEmit && vite build",
+  "test": "node --test --test-isolation=none tests/*.test.ts",
+  "offline": "npm run build && node tools/offline.mjs"
+ },
+ "dependencies": {
+  "@animspec/puppet": "0.1.0",
+  "@fontsource-variable/caveat": "^5.2.0",
+  "@fontsource-variable/inter": "5.3.2",
+  "@fontsource-variable/space-grotesk": "^5.2.0",
+  "animspec": "1.1.1",
+  "fflate": "0.8.4",
+  "lucide": "1.94.0"
+ },
+ "devDependencies": {
+  "typescript": "5.9.3",
+  "vite": "8.4.5"
+ }
+}
