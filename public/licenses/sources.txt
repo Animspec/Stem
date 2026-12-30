@@ -1,9 +1,18 @@
 AnimSpec STEM Lab, Mission 01
 Pip’s illustration and original six-bone exercise come from the AnimSpec character field guide.
 https://github.com/Animspec/character-guide/tree/main/kit
-Motion and lesson controls adapted for this pilot. Pip is practice art. No additional artwork license is granted here.
+Motion and lesson controls adapted for this pilot. Pip, Ember, Clover and Lumi by AnimSpec use CC BY 4.0.
+https://animspec.github.io/character-guide/licensing.html
 This site runs the AnimSpec interpreter and @animspec/puppet 0.1.0 in a browser canvas host. See LICENSE, NOTICE and puppet.txt. It includes Space Grotesk, Inter, Caveat, Lucide and fflate. See the accompanying notices.
 
 Ember, Clover and Lumi are the original AnimSpec Character Field Guide studies created with ChatGPT. The gallery uses their PNGs and AnimSpec JSON and adapts the timing function from render.mjs for browser playback.
 https://github.com/Animspec/character-guide/tree/main/studies
 Pip’s poster is frame 000 of the STEM starter project.
+
+Original project code uses Apache 2.0 except where separately licensed.
+Original lessons, worksheets, teaching art and sample wave use CC BY 4.0.
+Students retain their own work. Downloading a ZIP grants no rights in uploads.
+https://creativecommons.org/licenses/by/4.0/
+Credit AnimSpec and named creators, retain notices, link to the source and
+license, and identify changes. AnimSpec logos and branding are reserved.
+https://github.com/Animspec/Stem

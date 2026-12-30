@@ -5,6 +5,8 @@ import pkg from "../template/package.json?raw";
 import lock from "../template/package-lock.json?raw";
 import render from "../template/render.mjs?raw";
 import generator from "../template/motion.mjs?raw";
+import license from "../LICENSE?raw";
+import notice from "../NOTICE?raw";
 import readme from "../template/README.md?raw";
 export const command =
   "ffmpeg -framerate 30 -i frames/%03d.png -frames:v 120 -c:v libx264 -pix_fmt yuv420p -movflags +faststart wave.mp4";
@@ -40,7 +42,7 @@ export function bundle(w: Work, description: string) {
   const { spec, bones } = build(w);
   const text = (data: unknown) => strToU8(JSON.stringify(data, null, 2) + "\n");
   const credit = w.sample
-    ? "Pip is a practice asset from the AnimSpec character field guide. https://animspec.github.io/character-guide/kit/pip.png\nUse your own artwork for a new gallery proposal. No additional rights to Pip are granted."
+    ? "Pip by AnimSpec, from the [Character Field Guide](https://animspec.github.io/character-guide/licensing.html), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted for the STEM wave exercise. Keep this credit and describe your changes. Use your own artwork for a new gallery proposal."
     : "Creator or team alias — ...\nSources, tools and collaborators — ...\nPermissions for display, changes and redistribution — ...\nLicense for artwork and code — ...";
   const md =
     "# " +
@@ -67,6 +69,8 @@ export function bundle(w: Work, description: string) {
       "render.mjs": strToU8(render),
       "package.json": strToU8(pkg),
       "package-lock.json": strToU8(lock),
+      "LICENSE": strToU8(license),
+      "NOTICE": strToU8(notice),
       "README.md": strToU8(readme),
       "CHARACTER.md": strToU8(md),
       "AI-PROMPT.txt": strToU8(contributionPrompt()),

@@ -31,3 +31,9 @@ Read CHARACTER.md and fill in the blanks. Share the PNG and source only with per
 ## Optional help with the proposal
 
 Open AI-PROMPT.txt if your school allows an AI assistant. It starts with a blank checklist. You can also [copy a prompt with your checklist choices](https://animspec.github.io/Stem/#ai-prompt). Read it before you paste. Keep private details and artwork out of the chat. Check suggestions against your project and ask your teacher before sharing anything publicly.
+
+## Sharing the project
+
+The starter scripts use the Apache License 2.0 in LICENSE. Keep NOTICE and mark files you change. The starter instructions and lessons by AnimSpec use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit [AnimSpec STEM Lab](https://github.com/Animspec/Stem), include the license link and say what you changed.
+
+If you used Pip, keep the credit in CHARACTER.md with the art and movie. If you used your own drawing, you keep your rights. Exporting this ZIP gives nobody new permission to use your work. List the creator, source and terms for anything you added before you share it.

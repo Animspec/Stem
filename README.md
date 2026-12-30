@@ -1,5 +1,7 @@
 # AnimSpec STEM Lab · Mission 01
 
+[![Code license Apache 2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE) [![Teaching materials CC BY 4.0](https://img.shields.io/badge/teaching_materials-CC_BY_4.0-007568)](#licensing-and-reuse)
+
 [**Start Mission 01 · Make Pip wave**](https://animspec.github.io/Stem/) · [Render your video](https://animspec.github.io/Stem/#render) · [Play the character gallery](https://animspec.github.io/Stem/#gallery) · [Watch the sample MP4](https://animspec.github.io/Stem/pip-wave.mp4)
 
 **Can a yellow glove say hello?** Start with Pip, a robot courier. Try changing the swing angle, then place a hinge on your own drawing. The four activities work as a classroom lab or a self-directed project. Teacher notes in the header include an adaptable 45-minute lesson and questions for grades 6–12.
@@ -40,3 +42,13 @@ Timing lives in timing.json. The shared function in template/motion.mjs maps fra
 ## Pilot checks
 
 The tests cover the artwork digest, plugin validation, stable base, moving hand and all combinations of available periods and lags. For a classroom release, try the default ZIP, change the timing and angle, then try your own transparent PNG. Run each project from a fresh folder. Compare checksums.txt across repeats under the same software setup. The default movie should have 120 frames, 600 × 700 pixels, 30 fps and a duration of four seconds. Regenerate public/pip-wave.mp4 and copy frames/000.png to public/pip-first.png if you change the starter. The editor keeps work in memory and has no saved-project importer. Download before leaving the page.
+
+## Licensing and reuse
+
+Original lab code and the starter rendering scripts use [Apache 2.0](LICENSE). Lesson text, worksheets, original teaching art and the sample wave use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pip, Ember, Clover and Lumi come from the [Character Field Guide](https://animspec.github.io/character-guide/licensing.html) under CC BY 4.0. See [sources and changes](public/licenses/sources.txt) and [component notices](public/licenses/).
+
+**Students keep their work.** Exporting a ZIP or sharing a classroom exercise grants no new permission over a student’s drawing, writing or animation. Record credits and permissions in CHARACTER.md before sharing. The [starter guide](template/README.md) explains what travels with the ZIP.
+
+When sharing code, include the [Apache license](LICENSE), retain applicable [notices](NOTICE) and mark modified files. For CC BY material, credit AnimSpec and any named creators, link to the source and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), keep existing notices and describe your changes.
+
+These terms cover only rights the contributors can grant. Third-party materials retain their own terms. Identify the license and source of each community asset before reuse. Private and preview-only assets, including Juno, are excluded. AnimSpec logos and branding are reserved. Attribution does not imply endorsement.

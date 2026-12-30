@@ -1,0 +1,46 @@
+AnimSpec STEM Lab
+https://github.com/Animspec/Stem
+
+Original software and starter scripts use the Apache License 2.0.
+Original lessons and sample artwork use CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Pip, Ember, Clover and Lumi by AnimSpec are adapted from the Character
+Field Guide for browser playback, editable timing and classroom exercises.
+https://animspec.github.io/character-guide/licensing.html
+Preserve credits and identify changes. Students retain their own work.
+
+The web build includes AnimSpec and Puppet (Apache 2.0), fflate, Lucide,
+Space Grotesk, Inter and Caveat. See public/licenses/ for the component
+terms and sources.txt for the artwork credits. The engine notice follows.
+
+animspec
+Copyright 2026 Tosin Akinosho
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes icon bitmaps derived from pixelarticons (MIT), which ship
+inside the library as pre-rasterised data:
+
+  pixelarticons      MIT (bitmaps derived from its SVG set are bundled)
+
+This product ships the following fonts inside the library as registered font
+data (see the licence texts under assets/fonts/):
+
+  DejaVu Sans Mono   Bitstream Vera licence (LICENSE-DejaVu.txt)
+  JetBrains Mono     SIL OFL 1.1 (LICENSE-JetBrainsMono.txt)
+  IBM Plex Mono      SIL OFL 1.1 (LICENSE-IBMPlexMono.txt)
+
+This product depends on third-party software distributed under its own terms:
+
+  @napi-rs/canvas    MIT
+
+This product includes SPDX license and exception identifiers, embedded as data
+so a plugin's licence can be validated offline (src/spdxData.ts):
+
+  spdx-license-ids   CC0-1.0 (license identifier list)
+  spdx-exceptions    CC-BY-3.0 (license exception identifier list; data from
+                     the SPDX License List, https://spdx.org/licenses/)
+
+Build-time only (used by the icon generator, not shipped):
+
+  @resvg/resvg-js    MPL-2.0
